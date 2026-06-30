@@ -1,0 +1,1009 @@
+/* ─────────────────────────────────────────────────────────────
+   Design tokens (Premium Light Theme base)
+───────────────────────────────────────────────────────────── */
+:root {
+  --gold:      #a6832b;
+  --gold-dim:  rgba(166, 131, 43, 0.12);
+  --sand:      #333230; /* Warm charcoal for body text below fold */
+  --dark:      #f7f7f5; /* Luxurious alabaster/off-white background below fold */
+  --white:     #121211; /* Deep obsidian for high contrast headings below fold */
+
+  --f-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body:    ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Reset & Horizontal Scroll Prevention
+───────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden !important;
+  scrollbar-width: none !important; /* Hide native scrollbar in Firefox */
+  -ms-overflow-style: none !important; /* Hide native scrollbar in IE/Edge */
+}
+
+body {
+  overflow-x: hidden !important;
+}
+
+/* Hide native webkit scrollbars completely */
+::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+::-webkit-scrollbar-track {
+  display: none !important;
+  background: transparent !important;
+}
+::-webkit-scrollbar-thumb {
+  display: none !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Custom Floating Overlay Scrollbar
+───────────────────────────────────────────────────────────── */
+.custom-scrollbar-track {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  z-index: 9999;
+  pointer-events: none; /* Let pointer events pass to page by default */
+}
+
+.custom-scrollbar-thumb {
+  position: absolute;
+  right: 3px;
+  width: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 10px;
+  pointer-events: auto; /* Allow thumb to receive mouse drags/hovers */
+  cursor: grab;
+  transition: background 0.25s ease, width 0.25s ease, right 0.25s ease;
+  will-change: transform, height;
+}
+
+.custom-scrollbar-thumb:hover {
+  background: rgba(30, 30, 29, 0.75);
+  width: 8px;
+  right: 2px;
+}
+
+.custom-scrollbar-thumb--dragging {
+  background: rgba(90, 85, 80, 0.95);
+  width: 8px;
+  right: 2px;
+  cursor: grabbing;
+}
+
+html, body {
+  width: 100vw;
+  background: var(--dark);
+  color: var(--sand);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Loading screen (Light theme)
+───────────────────────────────────────────────────────────── */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark);
+}
+
+.loader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: min(360px, 78vw);
+}
+
+.loader-eyebrow {
+  font-size: 0.62rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+.loader-bar-track {
+  width: 100%;
+  height: 1px;
+  background: rgba(18, 18, 17, 0.07);
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, rgba(166, 131, 43, 0.4), var(--gold));
+  border-radius: 1px;
+  transition: width 0.2s linear;
+  will-change: width;
+}
+
+.loader-pct {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  color: rgba(51, 50, 48, 0.45);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Scroll Parent & Sticky Container (Stretched to 100vw)
+───────────────────────────────────────────────────────────── */
+.sequence-scroll-parent {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: visible;
+  background: #050505; /* Black void to blend with dark WebP image frames */
+}
+
+.sequence-sticky-container {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: #050505;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Canvas layer
+───────────────────────────────────────────────────────────── */
+.canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #050505;
+  overflow: hidden;
+}
+
+.seq-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Liquid Distortion WebGL Overlay
+───────────────────────────────────────────────────────────── */
+.liquid-distortion-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.liquid-distortion-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   UI overlay — elegant dark vignette for canvas sequence
+───────────────────────────────────────────────────────────── */
+.ui-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(5, 5, 5, 0.7) 0%,
+    rgba(5, 5, 5, 0.15) 25%,
+    transparent 55%
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Hero overlays (FORCED WHITE TEXT FOR DARK CANVAS CONTRAST)
+───────────────────────────────────────────────────────────── */
+.hero {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  /* Text anchored to bottom-right like the screenshot */
+  justify-content: flex-end;
+  align-items: flex-end;
+  text-align: right;
+  padding: 0 5vw 7vh;
+  pointer-events: auto;
+  will-change: opacity;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  bottom: 0;
+  right: 4vw;
+  width: min(500px, 65vw);
+  height: min(500px, 65vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-eyebrow,
+.hero-title,
+.hero-desc,
+.hero-cta {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* The eyebrow is hidden in this design — title is the first element */
+.hero-eyebrow {
+  display: none;
+}
+
+/* "BETE GIYORGIS" — all caps, large, 100% white */
+.hero-title {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(1.5rem, 2.9vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+  margin-bottom: 0.55rem;
+}
+
+/* Subtitle — sans-serif, small, 60% white, natural wrap */
+.hero-desc {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(0.68rem, 0.85vw, 0.8rem);
+  font-weight: 300;
+  line-height: 1.35;
+  color: #ffffff;
+  opacity: 0.6;
+  max-width: 45ch;
+  text-align: right;
+}
+
+/* CTA hidden on hero for this design */
+.hero-cta {
+  display: none;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Cinematic Chapters (FORCED WHITE TEXT OVER DARK IMAGES)
+───────────────────────────────────────────────────────────── */
+.panel {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 7vw 11vh;
+  max-width: 680px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+  transition: opacity 0.15s ease, transform 0.25s var(--ease-out);
+}
+
+.panel--right {
+  left: auto;
+  right: 0;
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* eyebrow — hidden, same as hero-eyebrow */
+.eyebrow {
+  display: none;
+}
+
+/* headline — mirrors hero-title exactly */
+.headline {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(1.5rem, 2.9vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+  margin-bottom: 0.55rem;
+}
+
+/* body-text — mirrors hero-desc exactly */
+.body-text {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(0.68rem, 0.85vw, 0.8rem);
+  font-weight: 300;
+  line-height: 1.35;
+  color: #ffffff;
+  max-width: 45ch;
+  opacity: 0.6;
+}
+
+.panel--right .body-text { margin-left: auto; text-align: right; }
+
+/* ─────────────────────────────────────────────────────────────
+   Horizontal progress bar (at bottom of sequence)
+───────────────────────────────────────────────────────────── */
+.progress-track {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 20;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, rgba(201, 168, 76, 0.4), #c9a84c);
+  will-change: width;
+  transition: width 0.08s linear;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Vertical Scroll Indicator (Right aligned, white/gold details)
+───────────────────────────────────────────────────────────── */
+.right-indicator {
+  position: absolute;
+  right: 4vw;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  z-index: 20;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 0.4s ease;
+}
+
+.indicator-num {
+  font-family: var(--f-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+.indicator-num--total {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.indicator-track {
+  width: 1px;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.indicator-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #c9a84c; /* Gold dynamic fill line */
+  height: 0%;
+  transition: height 0.08s linear;
+  will-change: height;
+}
+
+.indicator-label {
+  writing-mode: vertical-rl;
+  text-transform: uppercase;
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 0.5rem;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Details page (Bright Editorial Light Theme - Stretched to 100vw)
+───────────────────────────────────────────────────────────── */
+.details-page {
+  position: relative;
+  z-index: 10;
+  width: 100vw;
+  background: var(--dark);
+  color: var(--sand);
+  overflow: hidden;
+}
+
+.detail-section {
+  padding: 160px 7vw;
+  border-top: 1px solid rgba(166, 131, 43, 0.06);
+}
+
+.detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  display: block;
+  font-weight: 600;
+}
+
+/* Split layout */
+.detail-split {
+  display: grid;
+  grid-template-columns: 1.1fr 1.9fr;
+  gap: 5rem;
+}
+
+.detail-headline {
+  font-family: var(--f-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.detail-content {
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.8;
+  color: var(--sand);
+  opacity: 0.9;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.detail-content blockquote {
+  font-family: var(--f-display);
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  line-height: 1.42;
+  color: var(--white);
+  border-left: 2px solid var(--gold);
+  padding-left: 2rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+}
+
+/* Architectural Title */
+.detail-section-title {
+  font-family: var(--f-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 4rem;
+  letter-spacing: -0.02em;
+}
+
+/* Grid layout */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.5rem;
+}
+
+.grid-card {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(166, 131, 43, 0.08);
+  box-shadow: 0 4px 30px rgba(18, 18, 17, 0.015);
+  backdrop-filter: blur(10px);
+  padding: 3.5rem 2rem;
+  border-radius: 4px;
+  transition: all 0.4s var(--ease-out);
+}
+.grid-card:hover {
+  border-color: var(--gold);
+  background: rgba(166, 131, 43, 0.02);
+  box-shadow: 0 10px 40px rgba(166, 131, 43, 0.06);
+  transform: translateY(-8px);
+}
+
+.card-num {
+  font-family: var(--f-display);
+  font-size: clamp(2.8rem, 4vw, 3.8rem);
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  line-height: 1;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.card-desc {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  opacity: 0.8;
+}
+
+/* Detail Footer */
+.detail-footer {
+  padding: 100px 7vw 80px;
+  border-top: 1px solid rgba(18, 18, 17, 0.05);
+  background: #eae9e6; /* Contrasting light warm-grey footer background */
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 4rem;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-logo {
+  font-family: var(--f-display);
+  font-size: 1.6rem;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  opacity: 0.55;
+}
+
+.footer-meta-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--gold);
+  letter-spacing: 0.25em;
+  font-weight: 600;
+}
+
+.footer-meta-val {
+  font-size: 0.95rem;
+  color: var(--sand);
+  opacity: 0.9;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Responsive Tweaks
+───────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .detail-split {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .detail-section {
+    padding: 100px 7vw;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero,
+  .panel       { padding: 0 5vw 9vh; }
+  .panel--right { right: 0; }
+  .hero-title   { font-size: clamp(1.2rem, 7vw, 2.2rem); }
+  .headline     { font-size: clamp(1.2rem, 7vw, 2.2rem); }
+  .body-text    { max-width: 36ch; font-size: clamp(0.65rem, 2.8vw, 0.78rem); }
+  .detail-section { padding: 80px 5vw; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Cinematic Volumetric Clouds Overlay
+───────────────────────────────────────────────────────────── */
+.clouds-container {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.clouds-bg {
+  position: absolute;
+  inset: 0;
+  /* Radial gradient: transparent at the centre, rising to pure solid white at the outer frame */
+  background: radial-gradient(
+    ellipse 65% 65% at 50% 50%,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 40%,
+    rgba(255, 255, 255, 0.95) 75%,
+    rgba(255, 255, 255, 1) 100%
+  );
+  will-change: opacity;
+}
+
+.cloud-layer {
+  position: absolute;
+  inset: -30%;
+  width: 160%;
+  height: 160%;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.cloud-svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+/* Layer 1: Foreground clouds (Large, fast zoom, heavy blur) */
+.cloud-layer-1 {
+  filter: blur(55px);
+}
+
+/* Layer 2: Midground clouds (Medium zoom, gold-tinted highlight/warm tones, heavier blur) */
+.cloud-layer-2 {
+  filter: blur(75px);
+}
+
+/* Layer 3: Background clouds (Slower zoom, wispy, deepest blur) */
+.cloud-layer-3 {
+  filter: blur(95px);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Fluid Simulation Canvas Overlay
+───────────────────────────────────────────────────────────── */
+.fluid-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  /* Screen blend merges bright fluid blobs into the cloud haze */
+  mix-blend-mode: soft-light;
+  filter: blur(18px);
+  will-change: contents;
+  /* Clicks pass through to the cloud SVG layers / scroll prompt below */
+  pointer-events: none;
+}
+
+/* When fluid is active the cursor should show a soft ring */
+.clouds-container {
+  cursor: none;
+}
+
+/* Custom liquid cursor ring — shown via JS class on body */
+.fluid-cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 48px; height: 48px;
+  margin: -24px 0 0 -24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(201, 168, 76, 0.5);
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.05s linear, opacity 0.4s ease;
+  will-change: transform;
+  /* Glow ring */
+  box-shadow: 0 0 14px rgba(201, 168, 76, 0.2), inset 0 0 8px rgba(255,255,255,0.08);
+}
+.fluid-cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 6px; height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #c9a84c;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+}
+
+
+
+/* ─────────────────────────────────────────────────────────────
+   Central Scroll Prompt
+───────────────────────────────────────────────────────────── */
+.scroll-prompt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.scroll-prompt-text {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  color: #ffffff;
+  font-weight: 600;
+  animation: pulse-text 2s infinite ease-in-out;
+}
+
+.scroll-prompt-mouse {
+  width: 22px;
+  height: 36px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 12px;
+  position: relative;
+}
+
+.scroll-prompt-wheel {
+  width: 2px;
+  height: 6px;
+  background: #ffffff;
+  border-radius: 1px;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scroll-wheel 1.8s infinite ease-in-out;
+}
+
+@keyframes pulse-text {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes scroll-wheel {
+  0% { transform: translate(-50%, 0); opacity: 0; }
+  20% { opacity: 1; }
+  60% { transform: translate(-50%, 8px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Site Navigation Bar
+───────────────────────────────────────────────────────────── */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.nav-inner {
+  max-width: 100%;
+  height: 68px;
+  padding: 0 4vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+/* ── Brand ── */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  flex-shrink: 0;
+  pointer-events: auto;
+  position: relative;
+  z-index: 301; /* stays above the card */
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.nav-wordmark {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: opacity 0.25s ease;
+}
+
+/* ── Right section ── */
+.nav-right {
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+  position: relative;
+  z-index: 301;
+}
+
+/* ── Hamburger button — transforms into × ── */
+.nav-hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 301;
+}
+.nav-hamburger:focus { outline: none; }
+
+/* All three lines */
+.nav-hamburger span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: #ffffff;
+  border-radius: 0;
+  transform-origin: center;
+  transition:
+    transform  0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity    0.22s ease,
+    background 0.25s ease;
+}
+
+/* ── Transform to × when active ── */
+/* Top line rotates to first diagonal */
+.nav-hamburger--active span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+  background: #111111;
+}
+/* Middle line fades out */
+.nav-hamburger--active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+/* Bottom line rotates to second diagonal */
+.nav-hamburger--active span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+  background: #111111;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Floating menu card — expands from top-right (hamburger origin)
+───────────────────────────────────────────────────────────── */
+.nav-drawer {
+  position: fixed;
+  /* Anchored to top-right — same corner as the hamburger */
+  top: 12px;
+  right: 4vw;
+  width: min(400px, 90vw);
+
+  background: #ffffff;
+  border-radius: 16px;
+  z-index: 300;
+  overflow: hidden;
+
+  /* Collapsed: shrunk to a dot at the top-right corner */
+  transform-origin: top right;
+  transform: scale(0.04);
+  opacity: 0;
+  pointer-events: none;
+
+  /* Spring-like expand */
+  transition:
+    transform  0s,   /* handled by JS class — see below */
+    opacity    0s;
+
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22), 0 4px 16px rgba(0, 0, 0, 0.12);
+  padding: 24px 36px 36px;
+}
+
+/* Two-phase animation using CSS keyframes so it springs out of the button */
+.nav-drawer--open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+  animation: menu-pop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.nav-drawer--closing {
+  animation: menu-collapse 0.28s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes menu-pop {
+  0%   { transform: scale(0.04); opacity: 0;   }
+  35%  { opacity: 1;                            }
+  70%  { transform: scale(1.04);               }
+  100% { transform: scale(1);   opacity: 1;   }
+}
+
+@keyframes menu-collapse {
+  0%   { transform: scale(1);    opacity: 1; }
+  100% { transform: scale(0.04); opacity: 0; }
+}
+
+/* ── Nav links — stagger in after card expands ── */
+.nav-drawer-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-drawer-list li {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0s, transform 0s;
+}
+
+/* When open, each li animates in with a stagger */
+.nav-drawer--open .nav-drawer-list li:nth-child(1) { animation: link-in 0.35s 0.18s cubic-bezier(0.16,1,0.3,1) forwards; }
+.nav-drawer--open .nav-drawer-list li:nth-child(2) { animation: link-in 0.35s 0.23s cubic-bezier(0.16,1,0.3,1) forwards; }
+.nav-drawer--open .nav-drawer-list li:nth-child(3) { animation: link-in 0.35s 0.28s cubic-bezier(0.16,1,0.3,1) forwards; }
+.nav-drawer--open .nav-drawer-list li:nth-child(4) { animation: link-in 0.35s 0.33s cubic-bezier(0.16,1,0.3,1) forwards; }
+.nav-drawer--open .nav-drawer-list li:nth-child(5) { animation: link-in 0.35s 0.38s cubic-bezier(0.16,1,0.3,1) forwards; }
+
+@keyframes link-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.nav-drawer-list a {
+  display: block;
+  padding: 0.75rem 0;
+  color: #111111;
+  text-decoration: none;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  transition: opacity 0.18s ease;
+}
+.nav-drawer-list a:hover { opacity: 0.4; }
+
+/* ── Backdrop to close on outside click ── */
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 299;
+  background: transparent;
+  cursor: default;
+  display: none;
+}
+.nav-backdrop--visible { display: block; }
+
+@media (max-width: 520px) {
+  .nav-drawer { right: 4vw; width: calc(100vw - 8vw); top: 12px; }
+  .nav-inner  { padding: 0 5vw; }
+}
+
+
